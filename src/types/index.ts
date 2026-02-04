@@ -1,38 +1,54 @@
-import { LucideIcon } from "lucide-react";
-
-export interface MetricCardProps {
-  title: string;
-  value: string;
-  change: number; // Percentage change
-  icon: LucideIcon;
-  color: string; // Tailwind color class, e.g., 'text-green-500'
-}
+export type Theme = "light" | "dark";
 
 export interface Product {
   id: string;
   name: string;
-  sales: number;
-  progress: number; // 0-100
+  category: string;
+  price: number;
+  stock: number;
+  status: "In Stock" | "Out of Stock" | "Low Stock";
 }
 
-export type TransactionStatus = "Completed" | "Pending" | "Cancelled";
-
-export interface Transaction {
+export interface Customer {
   id: string;
-  item: string;
-  status: TransactionStatus;
-  amount: number;
-  date: string;
+  name: string;
+  email: string;
+  phone: string;
+  country: string;
+  registeredDate: string;
+  status: "Active" | "Inactive" | "Pending";
 }
 
-export interface ChartDataPoint {
-  name: string;
-  value: number;
-  [key: string]: any; // For multiple lines/bars
+export interface Order {
+  id: string;
+  customerName: string;
+  productName: string;
+  quantity: number;
+  total: number;
+  orderDate: string;
+  status: string;
 }
 
-export interface NavItem {
+export interface FinanceData {
+  month: string;
+  revenue: number;
+  expenses: number;
+  profit: number;
+}
+
+export interface UserProfile {
   name: string;
-  href: string;
-  icon: LucideIcon;
+  email: string;
+  bio: string;
+}
+
+export interface NotificationSettings {
+  email: boolean;
+  push: boolean;
+  sms: boolean;
+}
+
+export interface PrivacySettings {
+  dataSharing: boolean;
+  activityTracking: boolean;
 }

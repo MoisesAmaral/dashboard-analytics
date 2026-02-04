@@ -1,81 +1,70 @@
 import { useTheme } from "@/hooks/useTheme";
 import { motion } from "framer-motion";
-import { Bell, Menu, Moon, Search, Sun } from "lucide-react";
-import React from "react";
+import { Bell, Moon, Search, Sun } from "lucide-react";
+import React, { useState } from "react";
 
-interface HeaderProps {
-  toggleSidebar: () => void;
-}
-
-const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
+const Header: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
     <motion.header
-      className="sticky top-0 z-40 flex items-center justify-between p-4 md:p-6
-                 bg-card-light dark:bg-card-dark border-b border-border-light dark:border-border-dark
-                 transition-colors duration-400 ease-in-out shadow-sm"
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.1 }}
+      initial={{ y: -50, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="sticky top-0 z-10 flex items-center justify-between border-b border-border-light bg-card-light p-4 shadow-sm transition-colors duration-300 dark:border-border-dark dark:bg-card-dark md:px-6 lg:px-8"
     >
-      <div className="flex items-center gap-4">
-        <motion.button
-          onClick={toggleSidebar}
-          className="md:hidden p-2 rounded-md text-text-primary-light dark:text-text-primary-dark
-                     hover:bg-primary-light/10 dark:hover:bg-primary-dark/10 transition-colors"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+      <div className="relative flex-1 max-w-md">
+        <motion.div
+          className="relative flex items-center"
+          initial={{ width: "auto" }}
+          animate={{ width: isSearchOpen ? "100%" : "auto" }}
+          transition={{ duration: 0.3 }}
         >
-          <Menu size={24} />
-        </motion.button>
-        <div className="relative">
-          <Search
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary-light dark:text-text-secondary-dark"
-            size={20}
-          />
+          <Search className="absolute left-3 h-5 w-5 text-text-secondary" />
           <input
             type="text"
             placeholder="Search..."
-            className="pl-10 pr-4 py-2 rounded-lg bg-background-light dark:bg-background-dark
-                       border border-border-light dark:border-border-dark
-                       text-text-primary-light dark:text-text-primary-dark
-                       focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark
-                       transition-all duration-300 w-40 md:w-64"
+            className={`w-full rounded-lg border border-border-light bg-background-light py-2 pl-10 pr-4 text-text-light transition-all duration-300 focus:border-primary-light focus:ring-1 focus:ring-primary-light dark:border-border-dark dark:bg-background-dark dark:text-text-dark dark:focus:border-primary-dark dark:focus:ring-primary-dark ${
+              isSearchOpen ? "block" : "hidden md:block"
+            }`}
+            onFocus={() => setIsSearchOpen(true)}
+            onBlur={() => setIsSearchOpen(false)}
           />
-        </div>
+          <motion.button
+            className="md:hidden ml-2 p-2 rounded-full text-text-secondary hover:bg-border-light dark:hover:bg-border-dark"
+            onClick={() => setIsSearchOpen(!isSearchOpen)}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+          >
+            <Search className="h-5 w-5" />
+          </motion.button>
+        </motion.div>
       </div>
 
       <div className="flex items-center gap-4">
         <motion.button
-          onClick={toggleTheme}
-          className="p-2 rounded-full text-text-primary-light dark:text-text-primary-dark
-                     hover:bg-primary-light/10 dark:hover:bg-primary-dark/10 transition-colors"
+          className="rounded-full p-2 text-text-secondary hover:bg-border-light dark:hover:bg-border-dark"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
         >
-          {theme === "dark" ? <Sun size={24} /> : <Moon size={24} />}
+          <Bell className="h-5 w-5" />
         </motion.button>
-
         <motion.button
-          className="relative p-2 rounded-full text-text-primary-light dark:text-text-primary-dark
-                     hover:bg-primary-light/10 dark:hover:bg-primary-dark/10 transition-colors"
+          onClick={toggleTheme}
+          className="rounded-full p-2 text-text-secondary hover:bg-border-light dark:hover:bg-border-dark"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
         >
-          <Bell size={24} />
-          <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-card-light dark:ring-card-dark"></span>
+          {theme === "dark" ? (
+            <Sun className="h-5 w-5" />
+          ) : (
+            <Moon className="h-5 w-5" />
+          )}
         </motion.button>
-
-        <motion.div
-          className="w-10 h-10 rounded-full bg-gradient-to-br from-primary-light to-accent-light
-                     dark:from-primary-dark dark:to-accent-dark flex items-center justify-center
-                     text-white font-semibold cursor-pointer"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
+        <div className="h-9 w-9 rounded-full bg-gradient-to-br from-primary-light to-secondary-light dark:from-primary-dark dark:to-secondary-dark flex items-center justify-center text-white font-semibold text-sm">
           JD
-        </motion.div>
+        </div>
       </div>
     </motion.header>
   );
