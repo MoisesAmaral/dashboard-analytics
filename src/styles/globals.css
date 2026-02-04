@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS Variables for Theme */
+:root {
+  /* Light Theme */
+  --color-primary: theme("colors.primary-light");
+  --color-secondary: theme("colors.text-secondary-light");
+  --color-accent: theme("colors.accent-light");
+  --color-background: theme("colors.background-light");
+  --color-card: theme("colors.card-light");
+  --color-text-primary: theme("colors.text-primary-light");
+  --color-text-secondary: theme("colors.text-secondary-light");
+  --color-border: theme("colors.border-light");
+}
+
+.dark {
+  /* Dark Theme */
+  --color-primary: theme("colors.primary-dark");
+  --color-secondary: theme("colors.text-secondary-dark");
+  --color-accent: theme("colors.accent-dark");
+  --color-background: theme("colors.background-dark");
+  --color-card: theme("colors.card-dark");
+  --color-text-primary: theme("colors.text-primary-dark");
+  --color-text-secondary: theme("colors.text-secondary-dark");
+  --color-border: theme("colors.border-dark");
+}
+
+/* Glassmorphism Effect */
+.glass-effect {
+  background-color: rgba(255, 255, 255, 0.1); /* Light background for glass */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+.dark .glass-effect {
+  background-color: rgba(45, 55, 72, 0.2); /* Darker background for glass */
+  border: 1px solid rgba(74, 85, 104, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 10px;
+  border: 2px solid var(--color-background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Recharts Tooltip Customization */
+.recharts-tooltip-wrapper {
+  background-color: var(--color-card) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+.recharts-tooltip-label {
+  color: var(--color-text-primary) !important;
+  font-weight: 600 !important;
+  margin-bottom: 5px !important;
+}
+
+.recharts-tooltip-item {
+  color: var(--color-text-secondary) !important;
+  font-size: 0.875rem !important;
+}
+
+.recharts-tooltip-item-list {
+  padding: 0 !important;
+  margin: 0 !important;
+}
